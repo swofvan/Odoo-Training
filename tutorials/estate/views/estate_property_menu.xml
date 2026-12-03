@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem id="estate_property_model_menu_action" name="Real Estate">
+
+        <menuitem id="estate_property_model_menu_action_fl" name="Advertisement">
+            <menuitem id="estate_property_model_menu_action_sl" action="estate_property_model_action"/>
+        </menuitem>
+
+        <menuitem id="estate_property_model_menu_action_settings" name="Settings">
+            <menuitem id="estate_property_model_menu_action_type" action="estate_property_type_action" name="Type"/>
+            <menuitem id="estate_property_model_menu_action_tag" action="estate_property_tag_action" name="Tag"/>
+        </menuitem>
+
+    </menuitem>
+
+</odoo>

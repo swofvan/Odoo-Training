@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="hotel_management_food_categoty_action" model="ir.actions.act_window">
+        <field name="name">Food Category</field>
+        <field name="res_model">hotel.management.food.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================================== list view =========================================== -->
+
+    <record id="hotal_management_food_categoty_list" model="ir.ui.view">
+        <field name="name">hotel.management.food.category.list</field>
+        <field name="model">hotel.management.food.category</field>
+        <field name="arch" type="xml">
+            <list string="Food Category">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================== form view =========================================== -->
+
+    <record id="hotal_management_food_categoty_form" model="ir.ui.view">
+        <field name="name">hotel.management.food.category.form</field>
+        <field name="model">hotel.management.food.category</field>
+        <field name="arch" type="xml">
+            <form string="Food Category">
+                <sheet>
+                    <h1 class="mb32">
+                        <field name="name" class="mb16" placeholder="Eg: Breakfast"/>
+                    </h1>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

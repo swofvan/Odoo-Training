@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="hotel_management_accommodation_action" model="ir.actions.act_window">
+        <field name="name">Hotel Accommodation</field>
+        <field name="res_model">hotel.management.accommodation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================================== Search view =========================================== -->
+
+    <record id="hotal_management_accommodation_view_search" model="ir.ui.view">
+        <field name="name">Hotel Accommodation</field>
+        <field name="model">hotel.management.accommodation</field>
+        <field name="arch" type="xml">
+            <search string="Hotel Accommodation">
+                <field name="room_id"/>
+                <field name="guest_id"/>
+                <field name="reference_seq"/>
+                <separator/>
+                <filter string="Available" name="available" domain="[
+                    ('state', '!=', 'cancelled'),
+                    ]"/>
+                <filter string="Check-in" name="check-in" domain="[
+                    ('state', '=', 'check_in'),
+                    ]"/>
+                <filter string="Checkouts Today" name="check_out_today" domain="[
+                    ('check_out_date_only', '=', context_today().strftime('%Y-%m-%d')),
+                    ]"/>
+                <filter string="Expected Checkouts Tomorrow" name="check_out_tomorrow" domain="[
+                    ('check_out_date_only', '=', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d')),
+                    ]"/>
+                <filter string="Archived" name="Archived" domain="[
+                    ('active', '=', False),
+                    ]"/>
+
+                <group>
+                    <filter string="Room" name="room_id" context="{'group_by':'room_id', 'residual_visible':True}"/>
+                    <filter string="Bed Type" name="bed_type" context="{'group_by':'bed_type', 'residual_visible':True}"/>
+                    <filter string="State" name="state" context="{'group_by':'state', 'residual_visible':True}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================== list view =========================================== -->
+
+    <record id="hotal_management_accommodation_list" model="ir.ui.view">
+        <field name="name">hotel.management.accommodation.list</field>
+        <field name="model">hotel.management.accommodation</field>
+        <field name="arch" type="xml">
+            <list string="Hotel Accommodations"
+                decoration-warning="check_out_date_only == context_today().strftime('%Y-%m-%d')"
+                decoration-danger="check_out_date_only &lt; context_today().strftime('%Y-%m-%d') and state == 'check_in'">
+                <field name="reference_seq"/>
+                <field name="room_id"/>
+                <field name="guest_id" optional="hide"/>
+                <field name="no_of_guests" optional="hide"/>
+                <field name="check_in_date_time"/>
+                <field name="check_out_date_time" optional="hide"/>
+                <field name="additional_guest_ids" optional="hide"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ================================== form view =========================================== -->
+
+    <record id="hotal_management_accommodation_form" model="ir.ui.view">
+        <field name="name">hotel.management.accommodation.form</field>
+        <field name="model">hotel.management.accommodation</field>
+        <field name="arch" type="xml">
+            <form string="Hotel Accommodation">
+                <header>
+
+                    <button type="object" name="action_check_in_accommodation" class="btn-primary" string="Check-in" invisible="state in ['check_in', 'check_out', 'cancelled']"/>
+                    <button type="object" name="action_check_out_accommodation" class="btn-primary" string="Check-out" invisible="state in ['draft', 'check_out', 'cancelled']"/>
+                    <button type="object" name="action_cancel_accommodation" class="btn-secondary" string="Cancel" invisible="state in ['cancelled', 'check_in', 'check_out']"/>
+                    <field name="state" widget="statusbar" statusbar_visible='draft, check_in, check_out, cancelled' options="{'clickable': '1'}"/>
+
+                </header>
+
+                <sheet>
+
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="edit_square" invisible="count_of_invoice == 0">
+                            <div class="o_stat_info">
+                                    <span class="o_stat_text">Invoices</span>
+                                </div>
+                        </button>
+                        <button name="action_view_orders" type="object" class="oe_stat_button" icon="article" invisible="state in ['draft', 'cancelled']">
+                            <div class="o_stat_info">
+                                    <span class="o_stat_text">Food Orders</span>
+                                </div>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Paid"
+                        invisible="payment_status == False " />
+
+                    <h1 class="mb32">
+                        <field name="reference_seq" class="mb16"/>
+                    </h1>
+                   <group>
+                        <group>
+                            <field name="guest_id" context="{'show_address': 1}"/>
+                            <field name="bed_type"/>
+                            <field name="room_id" options="{'no_create':True, 'no_open':True}"
+                                   domain="[('state', '=', 'available'), ('bed_type', '=', bed_type), ('facility_ids', '=', facility_ids)]
+                                         if bed_type and facility_ids else [('bed_type', '=', bed_type)]
+                                         if bed_type else [('facility_ids', '=', facility_ids)]
+                                         if facility_ids else [('state', '=', 'available')]"
+                            />
+                            <field name="no_of_guests"/>
+                        </group>
+                        <group>
+                            <field name="check_in_date_time" readonly="state in ['check_in', 'check_out', 'cancelled']"/>
+                            <field name="expected_length_of_stay" invisible="state in ['check_out', 'cancelled']"/>
+                            <field name="check_out_date_time" readonly="state in ['check_out', 'cancelled']"/>
+                            <field name="facility_ids" string="Room Facilities" widget="many2many_tags" options="{'no_create':True, 'no_open':True}" readonly="room_id"/>
+                            <field name="hotel_facility_ids" widget="many2many_tags" options="{'no_create':True, 'no_open':True}" readonly="state in ['check_in', 'check_out', 'cancelled']"/>
+                            <field name="id_proof"/>
+                        </group>
+                    </group>
+                    <notebook>
+
+                        <page string="Additional Guests" invisible="no_of_guests &lt; 2">
+                            <field name="additional_guest_ids">
+                                <list string="Channel" editable="bottom">
+                                    <field name="guest_id"/>
+                                    <field name="age"/>
+                                    <field name="gender"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Payment">
+                            <field name="payment_ids">
+                                <list string="Payment" editable="bottom" create="0" edit="0">
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="units"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                    <div>
+                        <group class="float-end h2">
+                            <field name="total_invoice_amount" string="Total Amount"/>
+                        </group>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

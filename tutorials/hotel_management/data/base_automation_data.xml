@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Server action: for create and edit -->
+        <record id="server_action_create_record_on_product" model="ir.actions.server">
+            <field name="name">Schedule Creation while Creating Food Item</field>
+            <field name="model_id" ref="hotel_management.model_hotel_management_food_items"/>
+            <field name="state">code</field>
+            <field name="code">record.create_product_record()</field>
+        </record>
+
+        <!-- Automated action: for create and edit -->
+        <record id="automation_create_record_on_product" model="base.automation">
+            <field name="name">Create Product while Creating Food Item</field>
+            <field name="model_id" ref="hotel_management.model_hotel_management_food_items"/>
+<!--            <field name="trigger">on_create</field>-->
+            <field name="trigger">on_create_or_write</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_create_record_on_product'))]"/>
+        </record>
+
+    </data>
+</odoo>

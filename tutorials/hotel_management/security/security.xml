@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+<!--   =================================  Category   =================================================     -->
+
+        <record model="ir.module.category" id="module_category_hotel_data">
+            <field name="name">Hotel Facilities</field>
+            <field name="description">User access levels for hotel data such as Rooms, Facilities, and Food items</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <record model="ir.module.category" id="module_category_hotel_accommodation">
+            <field name="name">Hotel Accommodation</field>
+            <field name="description">User access levels for hotel accommodation management</field>
+            <field name="sequence">1</field>
+        </record>
+
+<!--   =================================  Privilege   =================================================     -->
+
+        <record id="privilege_hotel_data_access" model="res.groups.privilege">
+            <field name="name">Hotel Data Access Control</field>
+            <field name="category_id" ref="module_category_hotel_data"/>
+        </record>
+
+        <record id="privilege_hotel_accommodation_access" model="res.groups.privilege">
+            <field name="name">Hotel Accommodation Access Control</field>
+            <field name="category_id" ref="module_category_hotel_accommodation"/>
+        </record>
+
+
+<!--   =================================  Groups   =================================================     -->
+
+     <record id="group_for_receptionist" model="res.groups">
+         <field name="name">Receptionist</field>
+         <field name="privilege_id" ref="privilege_hotel_accommodation_access"/>
+         <field name="sequence">2</field>
+         <field name="comment">Can create and edit accommodation record</field>
+    </record>
+
+    <record id="group_for_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_hotel_data_access"/>
+        <field name="sequence">1</field>
+        <field name="comment">Can create and edit hotel data such as facilities, food items, etc.</field>
+    </record>
+
+
+    </data>
+
+</odoo>

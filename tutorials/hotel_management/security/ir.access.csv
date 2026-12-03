@@ -1,0 +1,30 @@
+id,name,model_id,group_id/id,operation,domain
+hotel_management_rooms_manager,hotel.management.rooms.manager,hotel.management.rooms,group_for_manager,crud,
+hotel_management_rooms_group_for_receptionist,hotel.management.rooms.receptionist,hotel.management.rooms,group_for_receptionist,r,
+hotel_management_rooms_group_multi_company,hotel.management.rooms.receptionist.multi.company,hotel.management.rooms,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_rooms_facilities_manager,hotel.management.rooms.facilities.manager,hotel.management.rooms.facilities,group_for_manager,crud,
+hotel_management_rooms_facilities_receptionist,hotel.management.rooms.facilities.receptionist,hotel.management.rooms.facilities,group_for_receptionist,r,
+hotel_management_rooms_facilities_multi_company,hotel.management.rooms.facilities.multi.company,hotel.management.rooms.facilities,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_food_items_manager,hotel.management.food.items.manager,hotel.management.food.items,group_for_manager,crud,
+hotel_management_food_items_receptionist,hotel.management.food.items.receptionist,hotel.management.food.items,group_for_receptionist,r,
+hotel_management_food_items_multi_company,hotel.management.food.items.multi.company,hotel.management.food.items,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_food_category_manager,hotel.management.food.category.manager,hotel.management.food.category,group_for_manager,crud,
+hotel_management_food_category_receptionist,hotel.management.food.category.receptionist,hotel.management.food.category,group_for_receptionist,r,
+hotel_management_food_category_multi_company,hotel.management.food.category.multi.company,hotel.management.food.category,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_hotel_facilities_manager,hotel.management.hotel.facilities.manager,hotel.management.hotel.facilities,group_for_manager,crud,
+hotel_management_hotel_facilities_receptionist,hotel.management.hotel.facilities.receptionist,hotel.management.hotel.facilities,group_for_receptionist,r,
+hotel_management_hotel_facilities_multi_company,hotel.management.hotel.facilities.multi.company,hotel.management.hotel.facilities,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_accommodation_reception,hotel.management.accommodation.receptionist,hotel.management.accommodation,group_for_receptionist,cru,
+hotel_management_accommodation_manager,hotel.management.accommodation.manager,hotel.management.accommodation,group_for_manager,crud,
+hotel_management_accommodation_multi_company,hotel.management.accommodation.multi.company,hotel.management.accommodation,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_guest,hotel.management.guest,hotel.management.guest,base.group_user,crud,
+hotel_management_food_order,hotel.management.food.order,hotel.management.food.order,base.group_user,crud,
+hotel_management_food_multi_company,hotel.management.food.order.multi.company,hotel.management.food.order,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_food_order_lines,hotel.management.food.order.lines,hotel.management.food.order.lines,base.group_user,crud,
+hotel_management_food_multi_company,hotel.management.food.order.lines.multi.company,hotel.management.food.order.lines,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_order_line_wizard,hotel.management.order.line.wizard,hotel.management.order.line.wizard,base.group_user,crud,
+hotel_management_payment,hotel.management.payment,hotel.management.payment,base.group_user,crud,
+hotel_management_payment_multi_company,hotel.management.payment.multi.company,hotel.management.payment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hotel_management_room_services,hotel.management.room.services,hotel.management.room.services,base.group_user,crud,
+hotel_management_room_services_multi_company,hotel.management.room.services.multi.company,hotel.management.room.services,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+accommodation_report_wizard,accommodation.report.wizard,accommodation.report.wizard,base.group_user,crud,

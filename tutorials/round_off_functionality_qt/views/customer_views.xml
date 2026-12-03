@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="round_off_customers_action" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">form</field>
+        <field name="view_ids">view_round_off_customers_form</field>
+    </record>
+
+<!--     ================================== form view ===========================================-->
+
+    <record id="view_round_off_customers_form" model="ir.ui.view">
+        <field name="name">round_off_customers</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button string="Round Off" type="object" name="action_round_off_invoice" class="btn-primary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

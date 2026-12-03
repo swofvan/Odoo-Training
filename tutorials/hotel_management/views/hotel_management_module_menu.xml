@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem
+        id="hotel_management_menu_action"
+        name="Hotel Management"
+        sequence="10">
+
+
+<!-- ===================================   Reception  ===================================  -->
+
+        <menuitem
+            id="hotel_management_reception_menu_action"
+            name="Reception"
+            sequence="10">
+            <menuitem
+                id="hotel_management_accommodation_menu_action"
+                action="hotel_management_accommodation_action"
+                sequence="10"
+            />
+            <menuitem
+                id="hotel_management_guest_menu_action"
+                action="hotel_management_guest_action"
+                sequence="20"
+            />
+            <menuitem
+                id="hotel_management_room_services_menu_action"
+                action="hotel_management_room_services_action"
+                sequence="30"
+            />
+        </menuitem>
+
+
+<!-- ===================================   Food Orders  ===================================  -->
+
+        <menuitem
+            id="hotel_management_food_order_menu_action"
+            name="Food Orders"
+            sequence="20"
+            action="hotel_management_food_order_action"
+        />
+
+
+<!-- ===================================   Reporting  ===================================  -->
+
+        <menuitem
+            id="hotel_management_reporting_menu_action"
+            name="Reporting"
+            sequence="30">
+
+            <menuitem
+                id="hotel_management_accommodation_report_menu_action"
+                action="hotel_management_accommodation_report_wizard_action"
+                sequence="10"
+            />
+
+        </menuitem>
+
+<!-- ===================================   Configuration  ===================================  -->
+
+        <menuitem
+            id="hotel_management_configuration_menu_action"
+            name="Configuration"
+            sequence="40">
+
+            <menuitem
+                id="hotel_management_rooms_menu_action"
+                action="hotel_management_rooms_action"
+                sequence="10"
+            />
+            <menuitem
+                id="hotel_management_room_facilities_menu_action"
+                action="hotel_management_rooms_facilities_action"
+                sequence="20"
+            />
+            <menuitem
+                id="hotel_management_hotel_facilities_menu_action"
+                action="hotel_management_hotel_facilities_action"
+                sequence="30"
+            />
+            <menuitem
+                id="hotel_management_food_items_menu_action"
+                action="hotel_management_food_items_action"
+                sequence="40"
+            />
+            <menuitem
+                id="hotel_management_food_categories_menu_action"
+                action="hotel_management_food_categoty_action"
+                sequence="50"
+            />
+
+        </menuitem>
+
+    </menuitem>
+
+</odoo>

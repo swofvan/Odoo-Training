@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="hotel_management_food_items_action" model="ir.actions.act_window">
+        <field name="name">Food Items</field>
+        <field name="res_model">hotel.management.food.items</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================================== list view =========================================== -->
+
+    <record id="hotal_management_food_items_list" model="ir.ui.view">
+        <field name="name">hotel.management.food.items.list</field>
+        <field name="model">hotel.management.food.items</field>
+        <field name="arch" type="xml">
+            <list string="Food Items">
+                <field name="name"/>
+                <field name="price"/>
+                <field name="category_id" optional="hide"/>
+                <field name="available_quantity"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================== form view =========================================== -->
+
+    <record id="hotal_management_food_items_form" model="ir.ui.view">
+        <field name="name">hotel.management.food.items.form</field>
+        <field name="model">hotel.management.food.items</field>
+        <field name="arch" type="xml">
+            <form string="Food Items">
+                <sheet>
+                        <div class="d-flex flex-column-reverse flex-md-row align-items-center">
+                            <div class="w-100">
+                                <h1 class="mb32">
+                                    <field name="name" placeholder="Eg: Burger"/>
+                                </h1>
+                            </div>
+                                <field name="image"
+                                    widget="image"
+                                    class="oe-avatar"
+                                    options="{'size': [90, 90],}"
+                                    nolabel="1"
+                                />
+                        </div>
+                        <group>
+                            <field name="price"/>
+                            <field name="category_id"/>
+                            <field name="available_quantity"/>
+                            <field name="description"/>
+                        </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

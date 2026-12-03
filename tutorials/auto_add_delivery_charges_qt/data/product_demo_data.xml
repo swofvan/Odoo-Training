@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="delivery_product_demo" model="product.product">
+            <field name="name">Delivery</field>
+            <field name="type">service</field>
+            <field name="list_price">90</field>
+        </record>
+    </data>
+
+</odoo>

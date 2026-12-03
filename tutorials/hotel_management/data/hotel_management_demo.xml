@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <data noupdate="1">
+
+         <!--  ================   Room Facilities  ================  -->
+
+        <record id="room_facilities_demo" model="hotel.management.rooms.facilities">
+            <field name="name">AC</field>
+        </record>
+        <record id="room_facilities2_demo" model="hotel.management.rooms.facilities">
+            <field name="name">Swimming Pool</field>
+        </record>
+        <record id="room_facilities3_demo" model="hotel.management.rooms.facilities">
+            <field name="name">WIFI</field>
+        </record>
+
+        <!--  ================   Room  ================  -->
+
+        <record id="room_demo" model="hotel.management.rooms">
+            <field name="room_no">200</field>
+            <field name="bed_type">single</field>
+            <field name="available_beds">1</field>
+            <field name="rate">299</field>
+            <field name="facility_ids" eval="[
+                Command.link(ref('room_facilities_demo')),
+                Command.link(ref('room_facilities3_demo')),
+            ]"/>
+            <field name="state">available</field>
+        </record>
+        <record id="room2_demo" model="hotel.management.rooms">
+            <field name="room_no">201</field>
+            <field name="bed_type">double</field>
+            <field name="available_beds">1</field>
+            <field name="rate">500</field>
+            <field name="facility_ids" eval="[
+                Command.link(ref('room_facilities_demo')),
+                Command.link(ref('room_facilities2_demo')),
+            ]"/>
+            <field name="state">available</field>
+        </record>
+        <record id="room3_demo" model="hotel.management.rooms">
+            <field name="room_no">202</field>
+            <field name="bed_type">dormitory</field>
+            <field name="available_beds">8</field>
+            <field name="rate">199</field>
+            <field name="facility_ids" eval="[
+                Command.link(ref('room_facilities3_demo')),
+            ]"/>
+            <field name="state">available</field>
+        </record>
+
+        <!--  ================   Hotel Facilities  ================  -->
+
+        <record id="hotel_facilities_demo" model="hotel.management.hotel.facilities">
+            <field name="name">Swimming Pool</field>
+            <field name="price">120</field>
+        </record>
+        <record id="hotel_facilities2_demo" model="hotel.management.hotel.facilities">
+            <field name="name">Gaming Area</field>
+            <field name="price">150</field>
+        </record>
+        <record id="hotel_facilities3_demo" model="hotel.management.hotel.facilities">
+            <field name="name">Gym</field>
+            <field name="price">100</field>
+        </record>
+
+
+        <!--  ================   Food Categories  ================  -->
+
+        <record id="food_category_demo" model="hotel.management.food.category">
+            <field name="name">Brake Fast</field>
+        </record>
+        <record id="food_category2_demo" model="hotel.management.food.category">
+            <field name="name">Lunch</field>
+        </record>
+        <record id="food_category3_demo" model="hotel.management.food.category">
+            <field name="name">Dinner</field>
+        </record>
+
+        <!--  ================   Food Items  ================  -->
+
+        <record id="food_items_demo" model="hotel.management.food.items">
+            <field name="image" type="bytes" file="hotel_management/static/img/ClassicCheeseBurger_9.jpg"/>
+            <field name="name">Burger</field>
+            <field name="category_id" ref="food_category_demo"/>
+            <field name="price">149</field>
+            <field name="available_quantity">5</field>
+            <field name="description">New Burger description</field>
+        </record>
+        <record id="food_items2_demo" model="hotel.management.food.items">
+            <field name="image" type="bytes" file="hotel_management/static/img/images_1.jpeg"/>
+            <field name="name">Biryani</field>
+            <field name="category_id" ref="food_category2_demo"/>
+            <field name="price">129</field>
+            <field name="available_quantity">10</field>
+            <field name="description">New Biryani description</field>
+        </record>
+        <record id="food_items3_demo" model="hotel.management.food.items">
+            <field name="image" type="bytes" file="hotel_management/static/img/images_2.jpeg"/>
+            <field name="name">Parotta</field>
+            <field name="category_id" ref="food_category3_demo"/>
+            <field name="price">19</field>
+            <field name="available_quantity">15</field>
+            <field name="description">New Parotta description</field>
+        </record>
+
+    </data>
+
+</odoo>
