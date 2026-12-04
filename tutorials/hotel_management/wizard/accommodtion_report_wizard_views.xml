@@ -17,7 +17,8 @@
                     <field name="status"/>
                 </group>
                 <footer>
-                    <button name="action_report_wizard" type="object" class="btn-primary" string="Get Report"/>
+                    <button name="action_report_wizard" type="object" class="btn-primary" string="Get PDF Report"/>
+                    <button name="action_xlsx_report" type="object" class="btn-success" string="Get Xlsx Report"/>
                     <button class="btn-secondary" special="cancel"/>
                 </footer>
             </form>

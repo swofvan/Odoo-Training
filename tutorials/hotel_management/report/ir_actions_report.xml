@@ -6,7 +6,6 @@
         <field name="model">hotel.management.accommodation</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">hotel_management.report_hotel_accommodation</field>
-<!--        <field name="report_file">hotel_management.report_hotel_accommodation</field>-->
         <field name="print_report_name">'Accommodation Report - %s' % (object.name)</field>
         <field name="binding_model_id" ref="hotel_management.model_hotel_management_accommodation"/>
         <field name="binding_type">report</field>

@@ -37,8 +37,14 @@
         "views/hotel_management_module_menu.xml",   # ------------------------------ menu
     ],
     # data files containing optionally loaded demonstration data
-    'demo': [
-    ],
+    'demo': [],
+
+    "assets": {
+        "web.assets_backend": [
+            "hotel_management/static/src/js/action_manager.js",
+        ],
+    },
+
     'installable': True,
     'application': True,
 }

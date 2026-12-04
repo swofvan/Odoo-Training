@@ -1,5 +1,12 @@
+import io
+import json
+import xlsxwriter
+
 from odoo import models, fields
 from datetime import datetime
+
+from odoo.tools import pdf, json_default
+
 
 class AccommodationReportWizard(models.TransientModel):
 
@@ -22,11 +29,11 @@ class AccommodationReportWizard(models.TransientModel):
         ('cancelled', 'Cancelled')
     ])
 
-    def action_report_wizard(self):
+
+    def get_report_data(self):
 
         """
         filtering data using SQL quarries based wizard form conditions.
-        Then passing records as data
         """
 
         report = """
@@ -50,12 +57,10 @@ class AccommodationReportWizard(models.TransientModel):
 
         if self.from_date:
             report += f"""AND acc.create_date >= '{str(datetime.combine(self.from_date, datetime.max.time()))}'"""
-            # report += f"""AND acc.create_date >= '{str(self.from_date)}'"""
             print('report: ', report)
 
         if self.to_date:
             report += f"""AND acc.create_date <= '{str(datetime.combine(self.to_date, datetime.max.time()))}'"""
-            # report += f"""AND acc.create_date <= '{str(self.to_date)}'"""
             print('report: ', report)
 
         if self.status:
@@ -74,6 +79,133 @@ class AccommodationReportWizard(models.TransientModel):
         }
 
         print('guest name: ', guest_name)
-
         print("dataaa: ", data)
-        return self.env.ref('hotel_management.action_report_hotel_accommodation').report_action(None, data=data)
+
+        return data
+
+
+    def action_report_wizard(self):
+
+        """
+        fetching data from get_report_data function.
+        Then passing records as data
+        """
+
+        data = self.get_report_data()
+        print('data pdf: ', data)
+
+        pdf_report = self.env.ref('hotel_management.action_report_hotel_accommodation').report_action(None, data=data)
+        pdf_report['close_on_report_download'] = True
+        return pdf_report
+
+    def action_xlsx_report(self):
+
+        """
+        fetching data from get_report_data function.
+        then calling report action (js file).
+        """
+
+        data = self.get_report_data()
+        print('data pdf: ', data)
+
+        xlsx_report = {
+            'type' : 'ir.actions.report',
+            'data' : {
+                # 'model' : 'hotel.management.accommodation',
+                'model' : 'accommodation.report.wizard',
+                'options' : json.dumps(data, default=json_default),
+                'output_format' : 'xlsx',
+                'report_name' : 'Hotel Accommodation Report',
+            },
+            'report_type' : 'xlsx',
+        }
+        xlsx_report['close_on_report_download'] = True
+        return xlsx_report
+
+    def get_xlsx_report(self, data, response):
+
+        """
+        it creates structure of xlsx file.
+        """
+
+        output = io.BytesIO()
+        workbook = xlsxwriter.Workbook(output, {'in_memory': True})
+        sheet = workbook.add_worksheet('data')
+
+        cell_format = workbook.add_format(
+            {
+                'font_size' : '14px',
+                'align' : 'center',
+                'bg_color' : '#714B67',
+                'color': 'white',
+            }
+        )
+
+        search_data = workbook.add_format(
+            {
+                'font_size' : '12px',
+                'align' : 'left',
+            }
+        )
+
+        head = workbook.add_format(
+            {
+                'align' : 'center',
+                'bold' : True,
+                'font_size' : '20px',
+                'bg_color' : '#714B67',
+                'color': 'white',
+            }
+        )
+        txt = workbook.add_format(
+            {
+                'font_size' : '12px',
+                'align' : 'center',
+            }
+        )
+
+        sheet.merge_range('A1:E2', 'Hotel Management Report', head)
+
+        # sheet.write('A3', 'Date from:  ', search_field)
+        # sheet.write('B3', 'Date to:  ', search_field)
+        # sheet.write('C3', 'Guest Name:  ', search_field)
+
+        if data['from_date'] is False:
+            data['from_date'] = ""
+        if data['to_date'] is False:
+            data['to_date'] = ""
+
+        sheet.write('A4', f"Date From:  {data['from_date']}", search_data)
+        sheet.write('B4', f"Date to:  {data['to_date']}", search_data)
+
+        if data['guest'] != "":
+            sheet.write('C4', f"Guest Name:  {data['guest']}", search_data)
+
+        sheet.write('A5', 'SL.No', cell_format)
+        sheet.write('B5', 'Guest', cell_format)
+        sheet.write('C5', 'Check-in', cell_format)
+        sheet.write('D5', 'Check-out', cell_format)
+        sheet.write('E5', 'State', cell_format)
+
+        row = 5
+        col = 0
+
+        for record in data['report']:
+            print("rec new: ", record)
+
+            sheet.write(row, col, record['reference_seq'], txt)
+            col += 1
+            sheet.write(row, col, record['complete_name'], txt)
+            col += 1
+            sheet.write(row, col, record['check_in_date_time'], txt)
+            col += 1
+            sheet.write(row, col, record['check_out_date_time'], txt)
+            col += 1
+            sheet.write(row, col, record['state'], txt)
+            row += 1
+            col = 0
+
+        workbook.close()
+        output.seek(0)
+        response.stream.write(output.read())
+        output.close()

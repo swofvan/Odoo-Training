@@ -2,44 +2,45 @@
 <odoo>
    <template id="report_hotel_accommodation">
        <t t-call="web.html_container">
-               <t t-call="web.external_layout">
-                   <div class="page">
-<!--                       <div class="oe_structure"/>-->
-                       <h2>Hotel Management Report</h2>
-                       <br/>
+           <t t-call="web.external_layout">
+               <div class="page">
+<!--                   <div class="oe_structure"/>-->
+                   <h2>Hotel Management Report</h2>
+                   <br/>
 
-                       <table class="table table-sm table-borderless">
-                           <tr>
-                               <td t-if="docs['from_date']" >Start Date: <strong><span t-out="docs['from_date']"/></strong></td>
-                               <td t-if="docs['to_date']">End Date: <strong><span t-out="docs['to_date']"/></strong></td>
-                               <td t-if="docs['guest'] != ''">Guest: <strong><span t-out="docs['guest']"/></strong></td>
+                   <table class="table table-sm table-borderless">
+                       <tr>
+                           <td t-if="docs['from_date']" >Start Date: <strong><span t-out="docs['from_date']"/></strong></td>
+                           <td t-if="docs['to_date']">End Date: <strong><span t-out="docs['to_date']"/></strong></td>
+                           <td t-if="docs['guest'] != ''">Guest: <strong><span t-out="docs['guest']"/></strong></td>
+                       </tr>
+                   </table>
+
+                   <table class="table table-sm">
+                       <thead>
+                           <tr class="bg-primary">
+                               <th class="text-light text-center">SL.No</th>
+                               <th class="text-light text-center">Guest</th>
+                               <th class="text-light text-center">Check-In</th>
+                               <th class="text-light text-center">Check-Out</th>
+                               <th class="text-light text-center">State</th>
                            </tr>
-                       </table>
-
-                       <table class="table table-sm">
-
-                            <thead>
-                                <tr class="bg-primary">
-                                    <th class="text-light text-center">SL.No</th>
-                                    <th class="text-light text-center">Guest</th>
-                                    <th class="text-light text-center">Check-In</th>
-                                    <th class="text-light text-center">Check-Out</th>
-                                    <th class="text-light text-center">State</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr t-foreach="docs['report']" t-as="o">
-                                    <td><span t-out="o['reference_seq']"/></td>
-                                    <td><span t-out="o['complete_name']"/></td>
-                                    <td><span t-out="o['check_in_date_time']"/></td>
-                                    <td><span t-out="o['check_out_date_time']"/></td>
-                                    <td><span t-out="o['state']"/></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                   </div>
-               </t>
+                       </thead>
+                       <tbody>
+                           <tr t-foreach="docs['report']" t-as="o">
+                               <td><span t-out="o['reference_seq']"/></td>
+                               <td><span t-out="o['complete_name']"/></td>
+                               <td><span t-out="o['check_in_date_time']"/></td>
+                               <td><span t-out="o['check_out_date_time']"/></td>
+                               <td><span t-out="o['state']"/></td>
+                           </tr>
+                       </tbody>
+                   </table>
+               </div>
            </t>
+       </t>
    </template>
 </odoo>
+
+
+

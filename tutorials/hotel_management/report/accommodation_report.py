@@ -1,6 +1,10 @@
 from odoo import models, api
 
 class AccommodationReport(models.AbstractModel):
+    """
+        Accommodation Report
+    """
+
     _name = 'report.hotel_management.report_hotel_accommodation'
 
     @api.model
