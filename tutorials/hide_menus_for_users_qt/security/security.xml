@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+<!--   =================================  Category   =================================================     -->
+
+        <record model="ir.module.category" id="module_category_restricted">
+            <field name="name">Restrict Menus</field>
+            <field name="description">User Can't access the selected models.</field>
+            <field name="sequence">1</field>
+        </record>
+
+<!--   =================================  Privilege   =================================================     -->
+
+        <record id="privilege_restricted" model="res.groups.privilege">
+            <field name="name">Restricted Menus</field>
+            <field name="category_id" ref="module_category_restricted"/>
+        </record>
+
+
+<!--   =================================  Groups   =================================================     -->
+
+    <record id="group_for_restrict" model="res.groups">
+        <field name="name">Restricted Group</field>
+        <field name="privilege_id" ref="privilege_restricted"/>
+        <field name="sequence">1</field>
+        <field name="comment">This group restrict access from the selected model</field>
+    </record>
+
+
+    </data>
+
+</odoo>
