@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <template id="hotel_management.hotel_menu_banner_snippet_template" name="Hotel Menu Banner Snippet">
+            <section class="s_basic_snippet">
+                <div class="container py-4">
+                    <div class="row">
+                        <div class="col-12 text-center oe_img_bg text-center d-flex justify-content-center align-items-center"
+                             style="background-image: url('/hotel_management/static/img/hotel_background_image_new.jpg'); min-height: 800px; "
+                        >
+                            <div class="bg-dark p-2 rounded text-light">
+                                <h2>Taj Hotel</h2>
+                                <p>
+                                    Experience the Luxury. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </template>
+</odoo>

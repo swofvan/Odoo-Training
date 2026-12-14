@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Room Booking Form Template -->
+        <template id="room_booking_form_template" name="Room Booking Form">
+            <script src="hotel_management/static/src/js/room_booking_form.js" type="text/javascript"/>
+
+            <t t-call="website.layout" t-name="hotel_management.RoomBookingForm">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-lg-5">
+                            <div class="card shadow rounded-3 border-0">
+                                <div class="card-body p-4" id="booking_form_div">
+                                    <h3 class="mb-4 text-center">Book your Room</h3>
+
+                                    <form class="booking_form">
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Check-In Date &amp; Time</label>
+                                            <input type="datetime-local" name="check_in_date_time" class="form-control check_in_date" required=""/>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Expected Days</label>
+                                            <input type="number" name="expected_length_of_stay" class="form-control expected_days" required=""/>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Bed Type</label>
+                                            <select id="bed_type_selection" class="form-select bed_type" name="bed_type">
+                                                <option value="single">Single</option>
+                                                <option value="double">Double</option>
+                                                <option value="dormitory">Dormitory</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Room Facilities</label>
+                                            <select id="room_facilities" class="form-control s_website_form_input" name="facility_ids" multiple="multiple">
+                                                <t t-foreach="request.env['hotel.management.rooms.facilities'].sudo().search([])" t-as="fes">
+                                                    <option t-att-value="fes.id" t-out="fes.name"></option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Hotel Facilities</label>
+                                            <select id="hotel_facilities" class="form-control s_website_form_input" name="hotel_facility_ids" multiple="multiple">
+                                                <t t-foreach="request.env['hotel.management.hotel.facilities'].sudo().search([])" t-as="fes">
+                                                    <option t-att-value="fes.id" t-out="fes.name"></option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Room No</label>
+                                            <select id="room_selection" class="form-control s_website_form_input" name="room_id">
+                                                <t t-foreach="request.env['hotel.management.rooms'].sudo().search([])" t-as="room">
+                                                    <option t-att-value="room.id" t-out="room.room_no"></option>
+                                                </t>
+                                            </select>
+                                        </div>
+
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-primary booking_button" id="booking_button">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </template>
+
+        <!-- Success Page -->
+
+<!--        <template id="booking_success_template" name="Accommodation Created">-->
+<!--            <t t-call="website.layout">-->
+<!--                <div class="container d-flex justify-content-center align-items-center min-vh-100">-->
+<!--                    <div class="bg-white p-5 mb-5 shadow rounded text-center">-->
+<!--                    <h3 class="text-success">Thank you!</h3>-->
+<!--                    <p>Room Booking Created Successfully</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </t>-->
+
+<!--        </template>-->
+
+        <!-- Website Menu Record -->
+        <record id="menu_room_booking_form" model="website.menu">
+            <field name="name">Room Booking</field>
+            <field name="url">/website/booking/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">20</field>
+        </record>
+    </data>
+
+</odoo>
