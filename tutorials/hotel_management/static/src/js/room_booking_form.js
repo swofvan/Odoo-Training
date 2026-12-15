@@ -9,19 +9,25 @@ console.log("hello")
 class RoomBookingForm extends Interaction {
     static selector = ".booking_form";
 
+
     setup() {
 
-        this.data = {}
+        // this.data = {}
         this.check_in = ""
         this.expected_days = ""
-        this.bed_type = "single"
+        this.bed_type = ""
 
-        this.check_in_error = false
-        this.expected_days_error = false
+        this.room_facilities = ""
+
+        // this.room_no = ""
+
+        // this.check_in_error = false
+        // this.expected_days_error = false
 
         console.log("Counter initialized");
-        console.log("check_in_error: " + this.check_in_error);
+        // console.log("check_in_error: " + this.check_in_error);
         console.log("Counter : " + this.check_in);
+
     }
 
     dynamicContent = {
@@ -44,28 +50,69 @@ class RoomBookingForm extends Interaction {
             },
         },
 
+        // ".room_no": {
+        //     "t-on-input": (ev) => {
+        //         this.room_no = ev.target.value;
+        //         console.log("room_no: ", this.room_no)
+        //     },
+        // },
+
+        ".room_facilities" : {
+            "t-on-input": (ev) => {
+                this.room_facilities = ev.target.value;
+                console.log('room_facilities: ', this.room_facilities)
+
+                // this.room_filter.push(this.fetch('hotel.management.rooms', ['id', 'room_no'], [['id','=',this.room_facilities]]))
+                // console.log('room_filter: ', this.room_filter)
+            }
+        },
+
         ".booking_button": {
             "t-on-click": () => this.createBooking(),
         },
     };
 
+    //
+    // openModal(msg) {
+    //     document.getElementById('#error_modal').show().find('#error').text(msg)
+    // }
+
     async createBooking() {
 
-        console.log(this)
-        console.log("new check-in: " + this.check_in)
-        console.log("booking is working")
+        let data;
 
-        localStorage.setItem("data", JSON.stringify(this.data));
+        // localStorage.setItem("data", JSON.stringify(this.data));
 
-        const data = await this.waitFor(rpc("/website/accommodation/create", {
-                'check_in': this.check_in,
-                'expected_days': this.expected_days,
-                'bed_type': this.bed_type,
+        if (this.check_in != "" && this.expected_days != "" && this.bed_type != "" && this.room_facilities != "") {
+
+            if (this.expected_days <= 0) {
+                // alert('Expected days must be greater than or equal to 1')
+                // openModal("Expected days must be greater than or equal to 1")
+                console.log("errorrr")
+
             }
-        ));
+
+            else {
+                data = await this.waitFor(rpc("/website/accommodation/create", {
+                        'check_in': this.check_in,
+                        'expected_days': this.expected_days,
+                        'bed_type': this.bed_type,
+                        'room_facilities': Number(this.room_facilities),
+                        // 'room_no': Number(this.room_no),
+                    }
+                ));
+                // alert("Booking Created")
+                window.location.href = "/website/booking/success";
+            }
+        }
+        else {
+            // alert("Fill Every field")
+            // openModal("Please Complete the form")
+                console.log("errorrr")
+
+        }
 
         console.log("final data: ", data)
-        alert("Booking Created")
         return data
     }
 }
