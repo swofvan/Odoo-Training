@@ -13,6 +13,9 @@ class HotelManagementRoom(models.Model):
     ],
         string='Bed Type',
     )
+
+    room_image = fields.Image('Room Image')
+
     available_beds = fields.Integer('Available Beds', required=True)
     rate = fields.Float('Rate',required=True)
     facility_ids = fields.Many2many('hotel.management.rooms.facilities', string='Facilities')

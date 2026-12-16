@@ -1,37 +1,41 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <data>
         <!-- Room Booking Form Template -->
-        <template id="room_booking_form_template" name="Room Booking Form">
+        <template id="hotel_management.room_booking_form_template" name="Room Booking Form">
+            <section class="s_basic_snippet">
+
             <script src="hotel_management/static/src/js/room_booking_form.js" type="text/javascript"/>
 
-            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-            <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-            <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-
-            <t t-call="website.layout" t-name="hotel_management.RoomBookingForm">
-                <section class="container py-5">
-                    <div class="row justify-content-center">
+                <div class="row justify-content-center">
                         <div class="col-md-6 col-lg-5">
-                            <div class="card shadow rounded-3 border-0">
-                                <div class="card-body p-4" id="booking_form_div">
+                            <div class="card shadow rounded-3 border-0 mt-5  mb-5">
+                                <div class="card-body p-4">
                                     <h3 class="mb-4 text-center">Book your Room</h3>
 
-                                    <form class="booking_form" t-on-submit.prevent="this.refresh">
+                                    <form class="booking_form o_mark_required"
+                                        method="post"
+                                        enctype="multipart/form-data"
+                                        data-mark="*" data-pre-fill="true"
+                                        data-model_name="hotel_management.hotel_management_accommodation"
+                                    >
+                                        <div class="s_website_form_rows row s_col_no_bgcolor">
+                                            <div class="form-group s_website_form_field col-12 s_website_form_dnone" data-name="Field">
 
-                                        <div class="mb-4 has-validation">
+                                        <div class="mb-4">
                                             <label class="form-label">Check-In Date &amp; Time</label>
-                                            <input type="datetime-local" name="check_in_date_time" class="form-control check_in_date"  id="validationCustomUsername" aria-describedby="inputGroupPrepend" required=""/>
-                                            <div class="invalid-feedback check_in_error">
-                                                Please choose a username.
+                                            <input type="datetime-local" name="check_in_date_time" class="form-control check_in_date"/>
+                                            <div class="check_in_error text-danger fw-light mt-2 d-none" style="font-size:14px">
+                                                    Please Add Check-in Date.
                                             </div>
                                         </div>
-
 
                                         <div class="mb-4">
                                             <label class="form-label">Expected Days</label>
                                             <input type="number" name="expected_length_of_stay" class="form-control expected_days" required="" min="1"/>
+                                            <div class="expected_days_error text-danger fw-light mt-2 d-none" style="font-size:14px">
+                                                Please Add Valid Number of Days.
+                                            </div>
                                         </div>
 
                                         <div class="mb-3">
@@ -42,49 +46,38 @@
                                                 <option value="double">Double</option>
                                                 <option value="dormitory">Dormitory</option>
                                             </select>
+                                            <div class="bed_type_error text-danger fw-light mt-2 d-none" style="font-size:14px">
+                                                Please choose bed type
+                                            </div>
                                         </div>
 
                                         <div class="mb-4" data-type="many2many">
                                             <label class="form-label">Room Facilities</label>
-                                            <select id="room_facilities" class="form-control s_website_form_input room_facilities" name="facility_ids" required="">
+                                            <select id="room_facilities" class="form-control s_website_form_input room_facilities" name="facility_ids">
                                                 <option value="" selected="" disabled="">-- Select Room Facilities --</option>
                                                 <t t-foreach="request.env['hotel.management.rooms.facilities'].sudo().search([])" t-as="fes">
                                                     <option t-att-value="fes.id" t-out="fes.name"></option>
                                                 </t>
                                             </select>
+                                            <div class="room_facilities_error text-danger fw-light mt-2 d-none" style="font-size:14px">
+                                                Please Add room facilities.
+                                            </div>
                                         </div>
-
-<!--                                        <div class="mb-3">-->
-<!--                                            <label class="form-label">Room No</label>-->
-<!--                                            <select id="room_selection" class="form-control s_website_form_input room_no" name="room_id" required="">-->
-<!--                                                <option t-att-value="" selected="" disabled="">&#45;&#45; Select Room No &#45;&#45;</option>-->
-<!--                                                <t t-foreach="request.env['hotel.management.rooms'].sudo().search([])" t-as="room">-->
-<!--                                                    <option t-att-value="room.id" t-out="room.room_no"></option>-->
-<!--                                                </t>-->
-<!--                                            </select>-->
-<!--                                        </div>-->
 
                                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
 
                                         <div class="d-grid">
                                             <button type="submit" class="btn btn-primary booking_button" id="booking_button">Submit</button>
                                         </div>
+                                            </div>
+                                        </div>
                                     </form>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </section>
-            </t>
 
-<!--            <script type="text/javascript">-->
-<!--               $(document).ready(function() {-->
-<!--                   $('.room_facilities').select2({-->
-<!--                       placeholder: "Select Facilities...",-->
-<!--                       width: '100%'-->
-<!--                   });-->
-<!--               });-->
-<!--           </script>-->
+            </section>
 
         </template>
 
@@ -100,31 +93,6 @@
             </t>
         </template>
 
-<!--        &lt;!&ndash;    error modal    &ndash;&gt;-->
-<!--        <div class="modal fade" id="error_modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">-->
-<!--            <div class="modal-dialog">-->
-<!--                <div class="modal-content">-->
-<!--                    <div class="modal-header">-->
-<!--                        <h5 class="modal-title text-dark" id="exampleModalLabel"><b>Validation Error</b></h5>-->
-<!--                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
-<!--                    </div>-->
-<!--                    <div class="modal-body">-->
-<!--                        <p id="error" class="text-danger"></p>-->
-<!--                    </div>-->
-<!--                    <div class="modal-footer">-->
-<!--                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-        <!-- Website Menu Record -->
-        <record id="menu_room_booking_form" model="website.menu">
-            <field name="name">Room Booking</field>
-            <field name="url">/website/booking/form</field>
-            <field name="parent_id" ref="website.main_menu"/>
-            <field name="sequence" type="int">20</field>
-        </record>
     </data>
 
 </odoo>

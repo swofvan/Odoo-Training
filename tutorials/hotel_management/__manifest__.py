@@ -29,7 +29,8 @@
 
         "views/hotel_menu_banner_snippet_template.xml",   # --------------------- hotel menu banner snippet template
         "views/hotel_menu_banner_snippet_registration.xml", # ------------------------- snippet registrasion
-        "views/ room_booking_form_template.xml",
+        "views/room_booking_form_template.xml",
+        "views/room_details_snippet_template.xml",
 
         "data/mail_template_data.xml",
         "data/ir_cron_data_view.xml",

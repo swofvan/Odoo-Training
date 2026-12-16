@@ -59,9 +59,22 @@
                     <field name="state" widget="statusbar" statusbar_visible='available, not_available' options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
-                    <h1 class="mb32">
-                        <field name="room_no" class="mb16" placeholder="Eg: 205"/>
-                    </h1>
+                    <div class="d-flex flex-column-reverse flex-md-row align-items-center">
+                        <div class="w-100">
+                            <h1 class="mb32">
+                                <field name="room_no" placeholder="Eg: 205"/>
+                            </h1>
+                        </div>
+                            <field name="room_image"
+                                widget="image"
+                                class="oe-avatar"
+                                options="{'size': [90, 90],}"
+                                nolabel="1"
+                            />
+                    </div>
+<!--                    <h1 class="mb32">-->
+<!--                        <field name="room_no" class="mb16" placeholder="Eg: 205"/>-->
+<!--                    </h1>-->
                     <group>
                          <group>
                             <field name="bed_type"/>

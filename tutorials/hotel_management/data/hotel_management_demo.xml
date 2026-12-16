@@ -19,6 +19,7 @@
 
         <record id="room_demo" model="hotel.management.rooms">
             <field name="room_no">200</field>
+            <field name="room_image" type="bytes" file="hotel_management/static/img/bedroom_1.jpg"/>
             <field name="bed_type">single</field>
             <field name="available_beds">1</field>
             <field name="rate">299</field>
@@ -30,6 +31,7 @@
         </record>
         <record id="room2_demo" model="hotel.management.rooms">
             <field name="room_no">201</field>
+            <field name="room_image" type="bytes" file="hotel_management/static/img/bedroom_2.jpeg"/>
             <field name="bed_type">double</field>
             <field name="available_beds">1</field>
             <field name="rate">500</field>
@@ -41,6 +43,7 @@
         </record>
         <record id="room3_demo" model="hotel.management.rooms">
             <field name="room_no">202</field>
+            <field name="room_image" type="bytes" file="hotel_management/static/img/bedroom_3.jpeg"/>
             <field name="bed_type">dormitory</field>
             <field name="available_beds">8</field>
             <field name="rate">199</field>
