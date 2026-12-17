@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+<!--   <record id="menu_rooms" model="website.menu">-->
+<!--       <field name="name">Rooms</field>-->
+<!--       <field name="url">/room_details</field>-->
+<!--       <field name="sequence">3</field>-->
+<!--   </record>-->
+
+   <template id="hotel_management.room_data_template" name="Rooms">
+<!--       <t t-call="website.layout">-->
+        <section class="s_basic_snippet">
+           <div class="container mt-5">
+               <div class="text-center">
+                   <h1>Welcome to Our Custom Page</h1>
+                   <p class="lead">
+                       View Few of the sale order.
+                   </p>
+                   <div class="show_room_data">
+                       <div class="room_data"/>
+                   </div>
+               </div>
+           </div>
+        </section>
+<!--       </t>-->
+   </template>
+</odoo>
+
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+
+<!--<odoo>-->
+<!--    <template id="room_details_template" name="Category Highlight">-->
+<!--       <section class="categories_section">-->
+<!--           <div class="container">-->
+<!--           <div class="alert alert-info">-->
+<!--                   <h4>Your Category Highlight Tab snippet will be displayed here...-->
+<!--                       Please save to view the snippet-->
+<!--                   </h4>-->
+<!--               </div>-->
+<!--           </div>-->
+<!--       </section>-->
+<!--   </template>-->
+<!--</odoo>-->

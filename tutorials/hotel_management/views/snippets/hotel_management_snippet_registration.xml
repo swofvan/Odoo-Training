@@ -15,12 +15,12 @@
     </template>
 
     <template id="room_details_snippet" inherit_id="website.snippets" name="Room Details Snippet">
-       <xpath expr="//snippets[@id='snippet_groups']" position="inside">
-           <t t-snippet="dynamic_snippet.category_template_highlight"/>
+       <xpath expr="//snippets[@id='snippet_groups']" position="inside" >
+           <t t-snippet="website.s_snippet_group"/>
 <!--              t-thumbnail="/dynamic_snippet/static/src/images.jpeg"/>-->
        </xpath>
        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-           <t t-snippet="hotel_management.room_details_template"/>
+           <t t-snippet="hotel_management.room_data_template"/>
        </xpath>
     </template>
 

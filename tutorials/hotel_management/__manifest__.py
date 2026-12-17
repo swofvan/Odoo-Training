@@ -27,10 +27,10 @@
         "views/hotel_management_guest_view.xml",
         "views/hotel_management_room_services_view.xml",
 
-        "views/hotel_menu_banner_snippet_template.xml",   # --------------------- hotel menu banner snippet template
-        "views/hotel_menu_banner_snippet_registration.xml", # ------------------------- snippet registrasion
-        "views/room_booking_form_template.xml",
-        "views/room_details_snippet_template.xml",
+        "views/snippets/hotel_management_snippet_registration.xml",   # --------------------- hotel menu banner snippet template
+        "views/snippets/hotel_menu_banner_snippet_template.xml", # ------------------------- snippet registrasion
+        "views/snippets/room_booking_form_template.xml",
+        "views/snippets/room_details_snippet.xml",
 
         "data/mail_template_data.xml",
         "data/ir_cron_data_view.xml",
@@ -47,10 +47,11 @@
     "assets": {
         "web.assets_backend": [
             "hotel_management/static/src/js/action_manager.js",
-            # "hotel_management/static/src/js/room_booking_form.js",
         ],
         "web.assets_frontend": [
+            "hotel_management/static/src/xml/room_data_template.xml",
             "hotel_management/static/src/js/room_booking_form.js",
+            "hotel_management/static/src/js/room_data_snippet.js",
         ],
     },
 

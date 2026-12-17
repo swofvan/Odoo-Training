@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!--<odoo>-->
+
+<!--<templates xml:space="preserve">-->
+<templates id="hotel_management.rooms_data_template">
+    <t t-name="hotel_management.rooms_data">
+       <section class="room_data_section">
+           <div class="container">
+               <h3 class="section_heading">Shop by Categories</h3>
+               <div class="categories_wrapper">
+                   <t t-if="rooms">
+                       <t t-foreach="rooms" t-as="room" t-key="room.id">
+                           <div class="rooms">
+                               <div class="img_wrapper">
+                                   <t t-if="rooms.room_image">
+                                       <img t-att-src="'data:image/png;base64,' + category.room_image"
+                                            class="img img-fluid rotate-center"
+                                            t-att-alt="room.room_no or 'Room Image'"
+                                            loading="lazy"/>
+                                   </t>
+                                   <!--                               <t t-else="">-->
+                                   <!--                                   <img src="/theme_og_store/static/src/img/default_category.svg"-->
+                                   <!--                                        class="img img-fluid rotate-center"-->
+                                   <!--                                        alt="Default Category Image"-->
+                                   <!--                                        loading="lazy"/>-->
+                                   <!--                               </t>-->
+                               </div>
+                               <div class="type" style="font-weight: 700; font-size: 20px;">
+                                   <t t-esc="room.room_no"/>
+                               </div>
+                           </div>
+                       </t>
+                   </t>
+                   <t t-else="">
+                       <p>No Rooms Available</p>
+                   </t>
+               </div>
+           </div>
+       </section>
+   </t>
+</templates>
+
+<!--</odoo>-->
