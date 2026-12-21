@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <template id="hotel_management.gallery_carousel_snippet" name="Rooms">
+        <section class="s_basic_snippet">
+
+            <div class="container gallery_alert">
+                <div class="alert alert-info">
+                    <h4 class="text-center"> Pick the Carousel Snippet </h4>
+                </div>
+            </div>
+        </section>
+   </template>
+</odoo>

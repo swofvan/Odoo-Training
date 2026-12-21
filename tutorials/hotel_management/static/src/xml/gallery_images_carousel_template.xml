@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<template>
+    <t t-name="hotel_management.gallery_images">
+<!--        <link rel="stylesheet" href="gallery_carousel.css"/>-->
+        <section class="gallery_images_section mb-5">
+            <div class="container gallery_images">
+                <t t-if="gallery">
+                <div id="demo" class="carousel slide" data-ride="carousel">
+                    <div class="carousel-inner">
+                    <t t-foreach="gallery.gallery" t-as="img" t-key="img.id">
+                        <div class="carousel-item active">
+<!--                            <div class="carousel-caption">-->
+                                <img t-att-src="'data:image/jpg;base64,' + img.image.content"
+                                    class="d-block w-100"
+                                    t-att-alt="img or 'Hotel Image'"
+                                    loading="lazy"/>
+<!--                            </div>-->
+                        </div>
+
+                    </t>
+
+                    </div>
+
+                    <a class="carousel-control-prev" href="#demo" data-slide="prev">
+                        <i class='fas fa-arrow-left'></i>
+                    </a>
+
+                    <a class="carousel-control-next" href="#demo" data-slide="next">
+                        <i class='fas fa-arrow-right'></i>
+                    </a>
+                </div>
+                </t>
+
+<!--                <t t-if="gallery">-->
+<!--                    <div class="carousel" aria-label="Image carousel">-->
+<!--                        <t t-foreach="gallery.gallery" t-as="img" t-key="img.id">-->
+<!--                            <div class="carousel-item active">-->
+<!--                                <img src="hotel_management/static/img/room_3.jpg" class="d-block w-100 " alt="Carousel images" loading="lazy"/>-->
+<!--                           </div>-->
+<!--                           <div class="carousel-item">-->
+<!--                                <img t-att-src="'data:image/jpg;base64,' + img.image.content"-->
+<!--                                    t-att-alt="img or 'Hotel Image'"-->
+<!--                                    loading="lazy"/>-->
+<!--                           </div>-->
+<!--                        </t>-->
+<!--                    </div>-->
+
+<!--               </t>-->
+
+               <t t-else="">
+                   <p>No Carousel Images</p>
+               </t>
+
+           </div>
+       </section>
+    </t>
+</template>
+
+        <!--<templates>-->
+<!--    <t t-name="hotel_management.gallery_images">-->
+<!--       <section class="gallery_images_section mb-5">-->
+<!--           <div class="container">-->
+
+<!--               <t t-if="gallery">-->
+<!--                   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">-->
+<!--                          <div class="carousel-inner" style="max-height: 600px">-->
+<!--                              <div class="carousel-item active" data-bs-interval="10000">-->
+<!--                                  <img src="hotel_management/static/img/room_3.jpg" class="d-block w-100 " alt="Carousel images" loading="lazy"/>-->
+<!--                              </div>-->
+
+<!--                              <t t-foreach="gallery.gallery" t-as="img" t-key="img.id">-->
+<!--                                  <div class="carousel-item" data-bs-interval="10000">-->
+<!--                                      <img t-att-src="'data:image/jpg;base64,' + img.image.content"-->
+<!--                                           class="d-block w-100"-->
+<!--                                           t-att-alt="img or 'Hotel Image'"-->
+<!--                                           loading="lazy"/>-->
+<!--                                  </div>-->
+<!--                              </t>-->
+<!--                          </div>-->
+
+<!--                          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">-->
+<!--                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>-->
+<!--                            <span class="visually-hidden">Previous</span>-->
+<!--                          </button>-->
+<!--                          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">-->
+<!--                            <span class="carousel-control-next-icon" aria-hidden="true"></span>-->
+<!--                            <span class="visually-hidden">Next</span>-->
+<!--                          </button>-->
+<!--                   </div>-->
+<!--               </t>-->
+
+<!--               <t t-else="">-->
+<!--                   <p>No Carousel Images</p>-->
+<!--               </t>-->
+
+<!--           </div>-->
+<!--       </section>-->
+<!--   </t>-->
+
+<!--</templates>-->

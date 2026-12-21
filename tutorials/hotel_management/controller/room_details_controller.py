@@ -23,10 +23,8 @@ class RoomDetails(http.Controller):
         for room in rooms:
             fec_list = []
             for data in request.env['hotel.management.rooms.facilities'].sudo().search_read([('id', 'in', room['facility_ids'])], ['name']):
-                print('data :' , data)
 
                 for fec in room['facility_ids']:
-                    print("fec: ", fec)
                     if fec == data['id']:
                         fec_list.append(data['name'])
 

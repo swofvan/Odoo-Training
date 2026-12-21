@@ -28,3 +28,4 @@ hotel_management_payment_multi_company,hotel.management.payment.multi.company,ho
 hotel_management_room_services,hotel.management.room.services,hotel.management.room.services,base.group_user,crud,
 hotel_management_room_services_multi_company,hotel.management.room.services.multi.company,hotel.management.room.services,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 accommodation_report_wizard,accommodation.report.wizard,accommodation.report.wizard,base.group_user,crud,
+hotel_gallery_images,hotel.gallery.images,hotel.gallery.images,group_for_manager,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

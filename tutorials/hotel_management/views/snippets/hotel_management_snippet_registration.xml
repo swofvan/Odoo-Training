@@ -16,11 +16,24 @@
 
     <template id="room_details_snippet" inherit_id="website.snippets" name="Room Details Snippet">
        <xpath expr="//snippets[@id='snippet_groups']" position="inside" >
-           <t t-snippet="website.s_snippet_group"/>
-<!--              t-thumbnail="/dynamic_snippet/static/src/images.jpeg"/>-->
+           <t snippet-group="rooms_card_snippet" t-snippet="website.s_snippet_group" string="Rooms Snippet"
+              t-thumbnail="hotel_management/static/img/bedroom_8.svg"
+           />
        </xpath>
        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-           <t t-snippet="hotel_management.room_data_template"/>
+           <t t-snippet="hotel_management.room_data_template" group="rooms_card_snippet"/>
+       </xpath>
+    </template>
+
+
+    <template id="gallery_corousel_snippet" inherit_id="website.snippets" name="Gallery Carousel Snippet">
+       <xpath expr="//snippets[@id='snippet_groups']" position="inside" >
+            <t snippet-group="carousel_snippet" t-snippet="website.s_snippet_group" string="Carousel Snippet"
+               t-thumbnail="hotel_management/static/img/gallery.png "
+            />
+       </xpath>
+       <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+           <t t-snippet="hotel_management.gallery_carousel_snippet" group="carousel_snippet"/>
        </xpath>
     </template>
 

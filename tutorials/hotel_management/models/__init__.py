@@ -10,3 +10,4 @@ from . import hotel_management_food_order_lines
 from . import hotel_management_payment
 from . import res_partner
 from . import hotel_management_room_services
+from . import hotel_gallery_images

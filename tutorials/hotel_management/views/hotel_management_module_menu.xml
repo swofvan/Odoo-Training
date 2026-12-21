@@ -89,6 +89,11 @@
                 action="hotel_management_food_categoty_action"
                 sequence="50"
             />
+            <menuitem
+                id="hotel_gallery_images_menu_action"
+                action="hotel_gallery_images_action"
+                sequence="60"
+            />
 
         </menuitem>
 
