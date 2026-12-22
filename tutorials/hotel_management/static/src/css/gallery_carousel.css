@@ -1,14 +1,14 @@
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    /*background-color: rgb(233, 150, 150);*/
-    /*font-family: 'Open Sans'*/
-}
+/*body {*/
+/*    min-height: 100vh;*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    !*background-color: rgb(233, 150, 150);*!*/
+/*    !*font-family: 'Open Sans'*!*/
+/*}*/
 
 #demo {
     /*background: linear-gradient(112deg, #ffffff 50%, antiquewhite 50%);*/
-    max-width: 900px;
+    max-width: 100%;
     margin: auto
 }
 
@@ -21,7 +21,7 @@ body {
 }
 
 @media(max-width:767px) {
-    img {
+.carousel-item img {
             width: 4rem;
             border-radius: 4rem;
             margin-top: 1rem
@@ -29,8 +29,16 @@ body {
     }
 
     .fas {
-        background-color: rgb(223, 56, 89);
-        padding: 1.4rem
+        background-color: rgb(0 0 0 / 0.39);
+        padding: 1rem;
+        color: white;
+        font-size: 2rem;
+    }
+
+    .fas:hover {
+        background: none;
+        font-size: 2.1rem;
+        transition: .2s;
     }
 
 @media(max-width:767px) {
@@ -47,8 +55,17 @@ body {
     justify-content: flex-end
 }
 
+/*.carousel_control_prev {*/
+/*    justify-content: flex-start*/
+/*}*/
+
+/*.carousel_control_next {*/
+/*    justify-content: flex-end*/
+/*}*/
+
 .carousel-control-prev,
 .carousel-control-next {
     transition: none;
     opacity: unset;
+    position: absolute;
 }

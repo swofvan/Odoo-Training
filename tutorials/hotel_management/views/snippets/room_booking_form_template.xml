@@ -5,7 +5,7 @@
         <template id="hotel_management.room_booking_form_template" name="Room Booking Form">
             <section class="s_basic_snippet">
 
-            <script src="hotel_management/static/src/js/room_booking_form.js" type="text/javascript"/>
+<!--            <script src="hotel_management/static/src/js/room_booking_form.js" type="text/javascript"/>-->
 
                 <div class="row justify-content-center">
                         <div class="col-md-6 col-lg-5">

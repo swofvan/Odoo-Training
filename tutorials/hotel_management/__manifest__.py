@@ -53,10 +53,10 @@
         "web.assets_frontend": [
             "hotel_management/static/src/xml/room_data_template.xml",
             "hotel_management/static/src/xml/gallery_images_carousel_template.xml",
+
             "hotel_management/static/src/js/room_booking_form.js",
             "hotel_management/static/src/js/room_data_snippet.js",
             "hotel_management/static/src/js/gallery_images_carousel.js",
-            "hotel_management/static/src/js/gallery_carousel.js",
             "hotel_management/static/src/css/gallery_carousel.css",
         ],
     },
