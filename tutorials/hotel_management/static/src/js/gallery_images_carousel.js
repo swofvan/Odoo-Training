@@ -10,25 +10,7 @@ class GalleryImagesSnippet extends Interaction {
 
     setup(){
         this.image_no = 0;
-
-        this.buttons = `
-        <a class="carousel_control_prev" data-slide="prev">
-            <i class="oi fas" data-icon="chevron_left"/>
-        </a>
-
-        <a class="carousel_control_next" data-slide="next">
-            <i class="oi fas" data-icon="chevron_right"/>
-        </a>
-        `
-    }
-
-    dynamicContent = {
-         ".carousel-control-prev": {
-             "t-on-click": (e) => this.prev_image(e)
-         },
-         ".carousel-control-next": {
-             "t-on-click": (e) => this.next_image(e)
-         }
+        console.log("img no setup: ", this.image_no)
     }
 
     async willStart() {
@@ -36,25 +18,51 @@ class GalleryImagesSnippet extends Interaction {
     }
 
     start() {
-        if (this.gallery_images) {
 
+        if (this.gallery_images) {
             this.el.replaceChildren(renderToElement('hotel_management.gallery_images', {
                 gallery : this.gallery_images
             }))
-            
-            // ---------------------------------------------------------------
 
             const carousel = this.el.querySelector('.gallery_images_carousel')
-            console.log(carousel)
-
-            carousel.appendChild(this.buttons)
-
             const carousel_items = carousel.querySelectorAll('.carousel-item');
-            console.log("carousel_items: ", carousel_items)
-
             const slideCount = carousel_items.length;
-            console.log("length: ", slideCount)
-            // this.image_no = 0;
+
+            const show_image = (index) => {
+                carousel_items.forEach((img, i) => {
+                    img.classList.toggle("active", i === index)
+                })
+            }
+
+            const prev_image = () => {
+                this.image_no = (this.image_no -1 + slideCount ) % slideCount;
+                show_image(this.image_no)
+            }
+
+            const next_image = () => {
+                this.image_no = (this.image_no + 1) % slideCount;
+                show_image(this.image_no);
+            }
+
+            const prev_btn = document.createElement("a");
+            prev_btn.setAttribute("class", "carousel-control-prev");
+            prev_btn.addEventListener("click", prev_image);
+            carousel.appendChild(prev_btn)
+
+            const prev_icon = document.createElement("i");
+            prev_icon.setAttribute("class", "oi fas");
+            prev_icon.setAttribute("data-icon", "chevron_left");
+            prev_btn.appendChild(prev_icon)
+
+            const next_btn = document.createElement("a");
+            next_btn.setAttribute("class", "carousel-control-next");
+            next_btn.addEventListener("click", next_image);
+            carousel.appendChild(next_btn)
+
+            const next_icon = document.createElement("i");
+            next_icon.setAttribute("class", "oi fas");
+            next_icon.setAttribute("data-icon", "chevron_right");
+            next_btn.appendChild(next_icon)
 
             setInterval(() => {
                 carousel_items[this.image_no].classList.remove('active');
@@ -63,30 +71,8 @@ class GalleryImagesSnippet extends Interaction {
                     this.image_no = 0;
                 }
                 carousel_items[this.image_no].classList.add('active');
-                }, 2000);
-
-
-            // -------------------------------------------------
+                }, 5000);
         }
-    }
-
-    prev_image(ev) {
-        ev.preventDefault()
-        console.log("prev_image e", e)
-        console.log("prev_image this.image_no", this.image_no)
-
-        this.image_no--
-        console.log("prev_image this.image_no after", this.image_no)
-
-    }
-    next_image(ev) {
-        ev.preventDefault()
-        console.log("next_image e", e)
-        console.log("next_image this.image_no", this.image_no)
-
-        this.image_no++
-        console.log("next_image this.image_no after", this.image_no)
-
     }
 }
 

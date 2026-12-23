@@ -11,8 +11,7 @@ class RoomDetails(http.Controller):
     def get_hotel_rooms(self):
 
         """
-        fetching rooms details from rooms model.
-        changing facility_ids to facility names
+        fetching rooms details from gallery images model.
         then passing the data to js file
         """
 
@@ -20,8 +19,6 @@ class RoomDetails(http.Controller):
             [],
             fields=['image']
         )
-
-        # print("gallery: ", gallery)
 
         rooms_details = {
            'gallery': gallery,

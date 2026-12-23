@@ -1,13 +1,4 @@
-/*body {*/
-/*    min-height: 100vh;*/
-/*    display: flex;*/
-/*    align-items: center;*/
-/*    !*background-color: rgb(233, 150, 150);*!*/
-/*    !*font-family: 'Open Sans'*!*/
-/*}*/
-
 #demo {
-    /*background: linear-gradient(112deg, #ffffff 50%, antiquewhite 50%);*/
     max-width: 100%;
     margin: auto
 }
@@ -54,14 +45,6 @@
 .carousel-control-next {
     justify-content: flex-end
 }
-
-/*.carousel_control_prev {*/
-/*    justify-content: flex-start*/
-/*}*/
-
-/*.carousel_control_next {*/
-/*    justify-content: flex-end*/
-/*}*/
 
 .carousel-control-prev,
 .carousel-control-next {

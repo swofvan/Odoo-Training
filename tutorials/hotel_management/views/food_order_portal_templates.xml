@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <template id="portal_food_order" name="Food Order" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+<!--            <li t-if="page_name == 'food_order'" t-attf-class="breadcrumb-item #{'active ' if food_order else ''}">-->
+            <li t-attf-class="breadcrumb-item active">
+                <a t-if="food_order" t-attf-href="/food_order?{{ keep_query() }}">Food Order</a>
+                <t t-else="">Food Order</t>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_food_order.portal_docs_entry" inherit_id="portal.portal_docs_entry">
+        <xpath expr="//a" position="inside">
+            <button
+                onclick="event.preventDefault(); window.location.href='/my/invoices/overdue'"
+                class="btn btn-secondary ms-auto">
+                Pay Now
+            </button>
+        </xpath>
+    </template>
+
+<!--    <template id="portal_my_home_menu_food_order" name="Food Order" inherit_id="portal.portal_my_home"-->
+<!--              customize_show="True" priority="30">-->
+<!--        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">-->
+<!--            <t t-set="portal_client_category_enable" t-value="True"/>-->
+<!--        </xpath>-->
+<!--        <div id="portal_client_category" position="inside">-->
+<!--            <t t-call="portal.portal_docs_entry">-->
+<!--                <t t-set="icon" t-value="hotel_management/static/img/portal_food_order_icon.png"/>-->
+<!--                <t t-set="title">Food Order</t>-->
+<!--                <t t-set="url" t-value="'/food_order'"/>-->
+<!--                <t t-set="text">Food Items</t>-->
+<!--                <t t-set="placeholder_count" t-value="'portal_fleet'"/>-->
+<!--            </t>-->
+<!--        </div>-->
+<!--    </template>-->
+
+</odoo>

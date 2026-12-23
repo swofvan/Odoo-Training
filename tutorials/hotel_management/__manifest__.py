@@ -28,6 +28,8 @@
         "views/hotel_management_room_services_view.xml",
         "views/hotel_gallery_images_views.xml",
 
+        "views/food_order_portal_templates.xml",
+
         "views/snippets/hotel_management_snippet_registration.xml",   # --------------------- hotel menu banner snippet template
         "views/snippets/hotel_menu_banner_snippet_template.xml", # ------------------------- snippet registrasion
         "views/snippets/room_booking_form_template.xml",
