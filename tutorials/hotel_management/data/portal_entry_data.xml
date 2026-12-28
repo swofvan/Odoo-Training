@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+    <record id="portal_food_orders" model="portal.entry">
+        <field name="name">Food Orders</field>
+        <field name="description">Follow Food Orders</field>
+        <field name="url">/my/foodorders</field>
+        <field name="image" type="bytes" file="hotel_management/static/img/portal_food_order_icon.png"/>
+<!--        <field name="placeholder_count">purchase_count</field>-->
+        <field name="category">vendor_category</field>
+        <field name="is_config_card" eval="True"/>
+        <field name="sequence" eval="40"/>
+
+    </record>
+
+</odoo>

@@ -43,7 +43,7 @@
         </record>
         <record id="room3_demo" model="hotel.management.rooms">
             <field name="room_no">202</field>
-            <field name="room_image" type="bytes" file="hotel_management/static/img/room_1.jpeg"/>
+            <field name="room_image" type="bytes" file="hotel_management/static/img/room_1.jpg"/>
             <field name="bed_type">dormitory</field>
             <field name="available_beds">8</field>
             <field name="rate">199</field>

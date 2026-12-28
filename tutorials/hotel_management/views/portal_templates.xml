@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+<!--    <template id="portal_my_food_orders" name="My Food Orders">-->
+<!--      <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">-->
+
+<!--          <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Food Orders"/>-->
+
+<!--          <div class="d-grid d-md-flex justify-content-md-end">-->
+<!--              <button class="btn btn-primary mb-5">Order Food</button>-->
+<!--          </div>-->
+
+<!--          <t t-if="not food_orders">-->
+<!--              <p class="alert alert-warning">There are currently no Food Orders for your account.</p>-->
+<!--          </t>-->
+<!--          <t t-if="food_orders" t-call="portal.portal_table">-->
+<!--              <thead>-->
+<!--                  <tr class="active">-->
+<!--                    <th>-->
+<!--                        <span class='d-none d-md-inline'>Room No</span>-->
+<!--                    </th>-->
+<!--                      <th class="text-end">Date &amp; Time</th>-->
+<!--                  </tr>-->
+<!--              </thead>-->
+<!--              <t t-foreach="food_orders" t-as="order">-->
+<!--                  <tr>-->
+<!--                      <td><a t-att-href="order.get_portal_url()"><t t-out="order.room_id"/></a></td>-->
+<!--                      <td class="text-end">-->
+<!--                          <span t-field="order.order_date" t-options="{'widget': 'date'}"/>&amp;nbsp;-->
+<!--                          <span class='d-none d-md-inline' t-field="order.order_date" t-options="{'time_only': True}"/>-->
+<!--                      </td>-->
+<!--                  </tr>-->
+<!--              </t>-->
+<!--          </t>-->
+<!--      </t>-->
+<!--  </template>-->
+
+    <template id="portal_my_food_orders" name="My Food Orders">
+      <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+
+          <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Food Orders"/>
+
+          <t t-if="not food_items">
+              <p class="alert alert-warning">There are currently no Food Items Available</p>
+          </t>
+          <t t-if="food_items" t-call="portal.portal_table">
+<!--              <div class="container">-->
+<!--                  <div class="row row-cols-1 row-cols-md-4 g-3 mb-5">-->
+<!--                      <t t-foreach="food_items" t-as="item">-->
+<!--                          <div class="col">-->
+<!--                              <div class="card">-->
+<!--                                  <t t-if="item.image">-->
+<!--                                      <img t-att-src="image_data_uri(item.image)"-->
+<!--                                           class="card-img-top"-->
+<!--                                           style="height: 200px;"-->
+<!--                                           t-att-alt="item.name or 'Food Item Image Image'"-->
+<!--                                           loading="lazy"/>-->
+<!--                                  </t>-->
+<!--                                  <t t-else="">-->
+<!--                                      <img src="hotel_management/static/img/burger_demo.jpg"-->
+<!--                                           class="card-img-top"-->
+<!--                                           style="height: 200px;"-->
+<!--                                           alt="Default Category Image"-->
+<!--                                           loading="lazy"/>-->
+<!--                                  </t>-->
+
+<!--                                  <div class="card-body">-->
+<!--                                      <h5 class="card-title">-->
+<!--                                          <t t-out="item.name"/>-->
+<!--                                      </h5>-->
+<!--                                      <p class="card-text text-muted">-->
+<!--                                          <t t-out="item.category_id.name"/>-->
+<!--                                      </p>-->
+<!--                                      <p class="card-text">-->
+<!--                                          <t t-out="item.price"/>/- -->
+<!--                                      </p>-->
+<!--                                      <div class="d-flex align-content-center justify-content-center">-->
+<!--                                          <button class="btn btn-primary">Add to cart</button>-->
+<!--                                      </div>-->
+<!--                                  </div>-->
+<!--                              </div>-->
+<!--                          </div>-->
+<!--                      </t>-->
+
+<!--                      <div class="col-lg-2 col-md-2 border-dark">-->
+<!--                          <table class="table">-->
+<!--                              <thead>-->
+<!--                                  <tr>-->
+<!--                                      <th class="w-75">Item</th>-->
+<!--                                      <th>Quantity</th>-->
+<!--                                  </tr>-->
+<!--                              </thead>-->
+<!--                              <tbody>-->
+<!--                                  <tr>-->
+<!--                                      <td>Biriyabi</td>-->
+<!--                                      <td>1</td>-->
+<!--                                  </tr>-->
+<!--                              </tbody>-->
+<!--                          </table>-->
+<!--                      </div>-->
+<!--                      -->
+<!--                  </div>-->
+<!--              </div>-->
+
+              <div class="container overflow-hidden">
+                  <div class="row gy-5 portel_food_items" style="min-height: 800px">
+                      <div class="col-8">
+
+                          <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
+                              <t t-foreach="food_items" t-as="item">
+                                  <div class="col">
+                                      <div class="card">
+                                          <t t-if="item.image">
+                                              <img t-att-src="image_data_uri(item.image)"
+                                                   class="card-img-top"
+                                                   style="height: 200px;"
+                                                   t-att-alt="item.name or 'Food Item Image Image'"
+                                                   loading="lazy"/>
+                                          </t>
+                                          <t t-else="">
+                                              <img src="hotel_management/static/img/burger_demo.jpg"
+                                                   class="card-img-top"
+                                                   style="height: 200px;"
+                                                   alt="Default Category Image"
+                                                   loading="lazy"/>
+                                          </t>
+
+                                          <div class="card-body">
+                                              <h5 class="card-title">
+                                                  <t t-out="item.name"/>
+                                              </h5>
+                                              <p class="card-text text-muted">
+                                                  <t t-out="item.category_id.name"/>
+                                              </p>
+                                              <p class="card-text">
+                                                  <t t-out="item.price"/>/-
+                                              </p>
+                                              <div class="d-flex align-content-center justify-content-center">
+                                                  <button class="btn btn-primary add_to_cart" type="button">Add to cart</button>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </t>
+                          </div>
+
+                      </div>
+
+                      <div class="col-4 border-start rounded">
+                          <div class="row mt-3">
+                              <div class="col-3">
+                                  <image src="hotel_management/static/img/ClassicCheeseBurger_9.jpg" alt="dummy" width="100px" style="height:100px"/>
+                              </div>
+                              <div class="col-6 text-left">
+                                  <h5>Biryani</h5>
+                                  <p>100/-</p>
+                              </div>
+                              <div class="col-3">
+                                  <input type="number" style="width:50px"/>
+                              </div>
+                          </div>
+                          <div class="row mt-10">
+                              <div class="d-grid gap-2 col-10 mx-auto">
+                                <button class="btn btn-primary">Confirm Order</button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </t>
+      </t>
+  </template>
+
+</odoo>

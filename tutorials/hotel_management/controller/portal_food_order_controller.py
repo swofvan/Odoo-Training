@@ -1,12 +1,42 @@
-# from odoo import http
+from odoo import http
 from odoo.http import request
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
-class FoodOrderPortal(CustomerPortal):
-    def _portal_food_order(self, counters):
+class PortalFoodOrders(CustomerPortal):
 
-        food_orders = self.env['hotel.management.food.order'].sudo().search_read(
-            [],
-            fields=['room_id', 'guest_id', 'food_category_ids', 'food_item_ids', 'food_total', 'food_order_total'])
+    # def _render_portal(self, template, key):
+    #     values = self._prepare_portal_layout_values()
+    #
+    #     food_orders = request.env['hotel.management.food.order'].search([])
+    #
+    #     values.update({
+    #         'food_orders': food_orders,
+    #     })
+    #     return request.render(template, values)
+    #
+    #
+    # @http.route(['/my/foodorders'], type='http', auth="user", website=True)
+    # def portal_my_food_orders(self):
+    #
+    #     return self._render_portal(
+    #         "hotel_management.portal_my_food_orders",
+    #         'food_orders'   #key
+    #     )
+
+    def _render_portal(self, template, key):
+        values = self._prepare_portal_layout_values()
+
+        food_items = request.env['hotel.management.food.items'].search([])
+
+        values.update({
+            'food_items': food_items,
+        })
+        return request.render(template, values)
 
 
+    @http.route(['/my/foodorders'], type='http', auth="user", website=True)
+    def portal_my_food_orders(self):
+                return self._render_portal(
+            "hotel_management.portal_my_food_orders",
+            'food_items'   #key
+        )

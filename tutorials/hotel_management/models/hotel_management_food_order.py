@@ -4,6 +4,7 @@ from datetime import datetime
 
 class HotelManagementFoodOrder(models.Model):
     _name = 'hotel.management.food.order'
+    _inherit = ['portal.mixin']
     _description = 'Hotel Management Food Order'
     _rec_name = 'room_id'
 
@@ -87,3 +88,8 @@ class HotelManagementFoodOrder(models.Model):
                 'order_id': order.id,
                 'accommodation_id': order.room_id.id,
             })
+
+    def _compute_access_url(self):
+        super(HotelManagementFoodOrder, self)._compute_access_url()
+        for order in self:
+            order.access_url = '/my/foodorder/%s' % (order.id)
