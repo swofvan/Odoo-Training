@@ -92,7 +92,7 @@
             <field name="description">New Burger description</field>
         </record>
         <record id="food_items2_demo" model="hotel.management.food.items">
-            <field name="image" type="bytes" file="hotel_management/static/img/images_1.jpeg"/>
+            <field name="image" type="bytes" file="hotel_management/static/img/images_1.jpg"/>
             <field name="name">Biryani</field>
             <field name="category_id" ref="food_category2_demo"/>
             <field name="price">129</field>
@@ -100,7 +100,7 @@
             <field name="description">New Biryani description</field>
         </record>
         <record id="food_items3_demo" model="hotel.management.food.items">
-            <field name="image" type="bytes" file="hotel_management/static/img/images_2.jpeg"/>
+            <field name="image" type="bytes" file="hotel_management/static/img/images_2.jpg"/>
             <field name="name">Parotta</field>
             <field name="category_id" ref="food_category3_demo"/>
             <field name="price">19</field>
