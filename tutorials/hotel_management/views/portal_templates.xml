@@ -45,63 +45,6 @@
               <p class="alert alert-warning">There are currently no Food Items Available</p>
           </t>
           <t t-if="food_items" t-call="portal.portal_table">
-<!--              <div class="container">-->
-<!--                  <div class="row row-cols-1 row-cols-md-4 g-3 mb-5">-->
-<!--                      <t t-foreach="food_items" t-as="item">-->
-<!--                          <div class="col">-->
-<!--                              <div class="card">-->
-<!--                                  <t t-if="item.image">-->
-<!--                                      <img t-att-src="image_data_uri(item.image)"-->
-<!--                                           class="card-img-top"-->
-<!--                                           style="height: 200px;"-->
-<!--                                           t-att-alt="item.name or 'Food Item Image Image'"-->
-<!--                                           loading="lazy"/>-->
-<!--                                  </t>-->
-<!--                                  <t t-else="">-->
-<!--                                      <img src="hotel_management/static/img/burger_demo.jpg"-->
-<!--                                           class="card-img-top"-->
-<!--                                           style="height: 200px;"-->
-<!--                                           alt="Default Category Image"-->
-<!--                                           loading="lazy"/>-->
-<!--                                  </t>-->
-
-<!--                                  <div class="card-body">-->
-<!--                                      <h5 class="card-title">-->
-<!--                                          <t t-out="item.name"/>-->
-<!--                                      </h5>-->
-<!--                                      <p class="card-text text-muted">-->
-<!--                                          <t t-out="item.category_id.name"/>-->
-<!--                                      </p>-->
-<!--                                      <p class="card-text">-->
-<!--                                          <t t-out="item.price"/>/- -->
-<!--                                      </p>-->
-<!--                                      <div class="d-flex align-content-center justify-content-center">-->
-<!--                                          <button class="btn btn-primary">Add to cart</button>-->
-<!--                                      </div>-->
-<!--                                  </div>-->
-<!--                              </div>-->
-<!--                          </div>-->
-<!--                      </t>-->
-
-<!--                      <div class="col-lg-2 col-md-2 border-dark">-->
-<!--                          <table class="table">-->
-<!--                              <thead>-->
-<!--                                  <tr>-->
-<!--                                      <th class="w-75">Item</th>-->
-<!--                                      <th>Quantity</th>-->
-<!--                                  </tr>-->
-<!--                              </thead>-->
-<!--                              <tbody>-->
-<!--                                  <tr>-->
-<!--                                      <td>Biriyabi</td>-->
-<!--                                      <td>1</td>-->
-<!--                                  </tr>-->
-<!--                              </tbody>-->
-<!--                          </table>-->
-<!--                      </div>-->
-<!--                      -->
-<!--                  </div>-->
-<!--              </div>-->
 
               <div class="container overflow-hidden">
                   <div class="row gy-5 portel_food_items" style="min-height: 800px">
@@ -109,11 +52,14 @@
 
                           <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
                               <t t-foreach="food_items" t-as="item" t-key="item.id">
+                                  <t t-log="item"/>
                                   <div class="col">
                                       <div class="card">
                                           <t t-if="item.image">
+                                              <t t-log="item.image"/>
 <!--                                              <img t-att-src="image_data_uri(item.image)" -->
-                                              <img t-att-src= "'data:image/jpg;base64,' + item.image.content"
+<!--                                              <img t-att-src= "'data:image/jpg;base64,' + item.image"-->
+                                              <img t-att-src="image_data_uri(item.image)"
                                                    class="card-img-top"
                                                    style="height: 200px;"
                                                    t-att-alt="item.name or 'Food Item Image Image'"
@@ -142,7 +88,7 @@
                                                       class="btn btn-primary btn-block add_to_cart"
                                                       type="button"
                                                       t-att-data="item.id"
-                                                      t-att-data-img="item.image.content"
+                                                      t-att-data-img="image_data_uri(item.image)"
                                                       t-att-data-name="item.name"
                                                       t-att-data-price="item.price"
                                                   >

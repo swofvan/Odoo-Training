@@ -14,6 +14,12 @@ class PortalFoodOrders(CustomerPortal):
         values.update({
             'food_items': food_items,
         })
+        # print('food_items: ', food_items)
+
+        for i in food_items:
+            print(i.name)
+            print(i.price)
+
         return request.render(template, values)
 
 
