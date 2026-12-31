@@ -28,25 +28,31 @@ class PortalFoodOrder extends Interaction {
     }
 
     async AddToCart(e) {
+
         this.item_id = e.currentTarget.getAttribute("data");
         this.image = e.currentTarget.getAttribute("data-img");
         this.name = e.currentTarget.getAttribute("data-name");
         this.price = e.currentTarget.getAttribute("data-price");
-
-        console.log('item_ids 1st: ', this.item_ids)
 
         if (this.item_ids.includes(this.item_id)) {
             for (let row of this.food_cart_list.children) {
                 if (this.item_id == row.id) {
                     row.children[2].children[0].value ++
                     this.order_line.quantity = row.children[2].children[0].value
+
+                    console.log("colll: ", row.children[2].children)
+
+
+                    // if (this.item_id == this.line_total_text.id) {
+                    //     this.line_total = this.order_line.quantity * this.price
+                    //     this.line_total_text.textContent = `total: ${this.order_line.quantity * this.price}/-`
+                    // }
                 }
             }
             return
         }
 
         this.item_ids.push(this.item_id)
-        console.log('item_ids: ', this.item_ids)
 
         this.order_line = {
             'id': this.item_id,
@@ -57,8 +63,6 @@ class PortalFoodOrder extends Interaction {
         }
 
         console.log("this.order_line: ", this.order_line)
-
-        // this.food_cart_list = this.el.querySelector('.food_cart_list')
 
         this.rows = document.createElement("div");
         this.rows.setAttribute("class", "row");
@@ -74,24 +78,36 @@ class PortalFoodOrder extends Interaction {
             console.log(this.item_id)
             if (this.order_line.id == this.item_id) {
                 console.log(" changeQuantity if working")
-                // this.food_quantity = this.quantity_input.value
                 this.order_line.quantity = this.quantity_input.value
-                console.log('line.quantity: ', this.order_line.quantity)
+                this.line_total_text.textContent = `total: ${this.order_line.quantity * this.price}/-`
+                console.log("change qty: ", this.order_line.quantity * this.price)
             }
         };
 
         console.log('line.quantity after function: ', this.food_order.quantity)
-        
-        this.image_tag = document.createElement("img")
-        this.image_tag.setAttribute("t-att-alt", `${this.name} image`)
-        this.image_tag.setAttribute("src", this.image)
-        this.image_tag.setAttribute("class", 'rounded')
-        this.image_tag.setAttribute("width", '80px')
-        this.image_tag.setAttribute("height", '80px')
-        img_col.appendChild(this.image_tag)
+
+        if (this.image != 'data:image/png;base64,') {
+            this.image_tag = document.createElement("img")
+            this.image_tag.setAttribute("t-att-alt", `${this.name} image`)
+            this.image_tag.setAttribute("src", this.image)
+            this.image_tag.setAttribute("class", 'rounded')
+            this.image_tag.setAttribute("width", '80px')
+            this.image_tag.setAttribute("height", '80px')
+            img_col.appendChild(this.image_tag)
+        }
+
+        else {
+            this.image_tag = document.createElement("img")
+            this.image_tag.setAttribute("t-att-alt", `${this.name} image`)
+            this.image_tag.setAttribute("src", '/hotel_management/static/img/Image-not-found.png')
+            this.image_tag.setAttribute("class", 'rounded')
+            this.image_tag.setAttribute("width", '80px')
+            this.image_tag.setAttribute("height", '80px')
+            img_col.appendChild(this.image_tag)
+        }
 
         this.text_col = document.createElement("div");
-        this.text_col.setAttribute("class", "col-6 text-left")
+        this.text_col.setAttribute("class", "col-4 text-left")
         this.rows.appendChild(this.text_col)
 
         this.food_name = document.createElement('h5')
@@ -103,7 +119,7 @@ class PortalFoodOrder extends Interaction {
         this.text_col.appendChild(this.food_price)
 
         this.quantity_col = document.createElement('div')
-        this.quantity_col.setAttribute("class", "col-3 text-left align-content-center qty_input_div")
+        this.quantity_col.setAttribute("class", "col-2 text-left align-content-center qty_input_div")
         this.rows.appendChild(this.quantity_col)
 
         this.quantity_input = document.createElement('input')
@@ -112,26 +128,42 @@ class PortalFoodOrder extends Interaction {
         this.quantity_input.setAttribute("style", "width:50px")
         this.quantity_input.addEventListener("change", changeQuantity)
         this.quantity_input.defaultValue = 1
-
         this.quantity_col.appendChild(this.quantity_input)
 
-        console.log("this.quantity_input: ", this.quantity_input.value)
+        this.line_total_col = document.createElement('div')
+        // this.line_total_text.setAttribute("id", this.item_id)
+        this.line_total_col.setAttribute("class", "col-2 text-left align-content-center qty_input_div")
+        this.rows.appendChild(this.line_total_col)
 
+        this.line_total_text = document.createElement('p')
+        this.line_total_text.setAttribute("class", "line_total_text")
+        this.line_total_text.setAttribute("value", this.order_line.quantity * this.price)
+        this.line_total_text.textContent = `total: ${this.order_line.quantity * this.price}/-`
+        // this.line_totals.push(this.line_total_text.textContent)
+
+        this.line_total_col.appendChild(this.line_total_text)
+
+        this.grand_total_row = document.createElement("div");
+        this.grand_total_row.setAttribute("class", "row");
+        this.food_cart_list.appendChild(this.grand_total_row);
+
+        this.grand_total_col = document.createElement("div");
+        this.grand_total_col.setAttribute("class", "col");
+
+        // for (let line of this.food_order) {
+        //     console.log("line : ", line.price)
+        // }
         this.food_order.push(this.order_line)
     }
 
     async ConfirmOrder(e) {
-
         if (this.food_order.length <= 0) {
-            let err_row = document.
             return
         }
 
         e.preventDefault()
 
-        console.log("orderline: ", this.food_order)
-
-        console.log("confirm order is working")
+        this.order_line.quantity = this.quantity_input.value
 
         let data = await this.waitFor(rpc("/website/foodorder/create", {
             'food_order' : this.food_order,
@@ -140,8 +172,6 @@ class PortalFoodOrder extends Interaction {
 
         this.food_order = []
         this.item_ids = []
-        // this.food_cart_list.removeChild(this.rows);
-        console.log("orderline empty: ", this.food_order)
 
         while (this.food_cart_list.hasChildNodes()) {
             this.food_cart_list.removeChild(this.food_cart_list.firstChild);

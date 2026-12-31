@@ -47,6 +47,18 @@
           <t t-if="food_items" t-call="portal.portal_table">
 
               <div class="container overflow-hidden">
+<!--                  <div class="row mb-5">-->
+<!--&lt;!&ndash;                       <select class="o_hour_selection form-control form-control-sm w-auto" t-on-change="this.onTimeChange" t-model.proxy="this.state.selectedMinutes">&ndash;&gt;-->
+<!--&lt;!&ndash;                <t t-foreach="this.availableMinutes" t-as="unit" t-key="unit[0]">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <option class="text-center" t-att-value="unit[0]" t-out="unit[1]" t-att-selected="unit[0] == this.state.selectedMinutes"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                </t>&ndash;&gt;-->
+<!--&lt;!&ndash;            </select>&ndash;&gt;-->
+<!--                      <select class="room_selection form-control form-control-sm w-auto">-->
+<!--                        <t t-foreach="rooms" t-as="room" t-key="room.id">-->
+<!--                          <options value="room.id" t-out="room.room_no"/>-->
+<!--                        </t>-->
+<!--                      </select>-->
+<!--                  </div>-->
                   <div class="row gy-5 portel_food_items" style="min-height: 800px">
                       <div class="col-8">
 
