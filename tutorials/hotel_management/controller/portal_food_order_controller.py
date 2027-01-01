@@ -17,15 +17,10 @@ class PortalFoodOrders(CustomerPortal):
 
     def _render_portal(self, template, key):
         values = self._prepare_portal_layout_values()
-
         food_items = request.env['hotel.management.food.items'].search([])
-
         values.update({
             'food_items': food_items,
         })
-        for i in food_items:
-            print(i.name)
-            print(i.price)
 
         return request.render(template, values)
 
